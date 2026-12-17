@@ -1393,7 +1393,7 @@ function safeInteger(value) {
   return Number.isFinite(number) ? Math.max(0, Math.round(number)) : null;
 }
 
-function safeAfricaCarsUrl(value, fallbackPath = "/cars-for-sale/cotonou") {
+function safeAfricaCarsUrl(value, fallbackPath = "/voitures-a-vendre/benin?parc=zone-fifa-cotonou") {
   try {
     const url = new URL(String(value || fallbackPath), AFRICACARS_ORIGIN);
     if (url.protocol !== "https:" || url.hostname !== "africacars.bj") {
@@ -1541,7 +1541,8 @@ function createVehicleCard(vehicle) {
     `/cars/${encodeURIComponent(String(vehicle?.id || ""))}`,
   );
   card.target = "_blank";
-  card.rel = "noopener noreferrer";
+  card.rel = "noopener";
+  card.referrerPolicy = "strict-origin";
   card.setAttribute(
     "aria-label",
     localizedText(

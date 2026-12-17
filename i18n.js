@@ -89,7 +89,7 @@
       "Multiple sellers offer a varied selection to compare on site or on AfricaCars.",
     ],
     ["Les arrivages proviennent de différents marchés.", "New arrivals come from different markets."],
-    ["Explorer les véhicules sur AfricaCars", "Explore vehicles on AfricaCars"],
+    ["Voir les vendeurs du parc sur AfricaCars", "View the park’s sellers on AfricaCars"],
     ["Catégories de véhicules", "Vehicle categories"],
     ["Berlines", "Sedans"],
     ["SUV & 4x4", "SUVs & 4x4s"],
@@ -502,6 +502,14 @@
 
     try {
       updateMetadata();
+      const stock = locale === "en" ? "/en/cars-for-sale/benin" : "/voitures-a-vendre/benin";
+      const directory = (locale === "en" ? "/en" : "") + "/car-parcs/zone-fifa-cotonou/concessionnaires";
+      for (const link of document.querySelectorAll("a[data-park-link]")) {
+        const path = link.dataset.parkLink === "directory"
+          ? directory
+          : stock + "?parc=zone-fifa-cotonou";
+        link.href = "https://africacars.bj" + path;
+      }
       translateSubtree(document.body);
     } finally {
       applying = false;
